@@ -50,3 +50,5 @@ web/.next/
 web/node_modules/
 .vercel/
 
+.vercel
+.env*

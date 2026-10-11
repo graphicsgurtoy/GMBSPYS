@@ -1,0 +1,20 @@
+GROWREVIEW HOMEPAGE ONLY
+
+Files in this package:
+- app/page.tsx
+- app/growreview-crm.css
+
+Install:
+1. Copy page.tsx into your existing web/app/page.tsx (replace only the homepage file).
+2. Copy growreview-crm.css into web/app/growreview-crm.css.
+3. In web/app/layout.tsx, add this import at the top with your other imports:
+   import "./growreview-crm.css";
+   Keep existing imports and layout code. Do not import the CSS from inside page.tsx.
+4. Start the project from the web folder:
+   npm run dev
+
+Notes:
+- This package changes the homepage only. It does not include or replace other routes.
+- Dashboard metrics and reviews shown in the hero are illustrative design content, not live Google data.
+- Links to /login and /contact expect those routes to be developed separately; section links work on the homepage.
+- Google Fonts and the Unsplash-like photographic elements are not required; this homepage uses CSS-built dashboard/UI graphics and Google-inspired colours.

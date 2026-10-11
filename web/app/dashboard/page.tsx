@@ -1,33 +1,3 @@
-﻿const modules = [
-  { title: "Google Maps Scraper", desc: "Search jobs, scrape history and collected business leads.", href: "/searches" },
-  { title: "Lead Management", desc: "Review, qualify and manage your lead pipeline.", href: "/leads" },
-  { title: "Business CRM", desc: "Business records, customers and workspace management.", href: "/businesses" },
-  { title: "Analytics", desc: "Open the current dashboard and review available metrics.", href: "/admin" },
-  { title: "Workspace Settings", desc: "Review current application settings.", href: "/settings" },
-  { title: "GrowReview CRM", desc: "GrowReview CRM integration: connect authenticated APIs and migrate existing CRM workflows before production use.", href: "/guides/getting-started" },
-];
-
-export default function DashboardPage() {
-  return (
-    <main style={{maxWidth: 1180, margin: "0 auto", padding: "40px 24px"}}>
-      <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", gap:16, flexWrap:"wrap"}}>
-        <div>
-          <p style={{fontSize:12, letterSpacing:2, textTransform:"uppercase", opacity:.7}}>GMBSPYS · WORKSPACE</p>
-          <h1 style={{fontSize:36, fontWeight:750, margin:"8px 0"}}>Unified Business Dashboard</h1>
-          <p style={{opacity:.75, maxWidth:720}}>Scraper, leads and CRM modules in one workspace. Connect authentication, tenant policies and live APIs before production use.</p>
-        </div>
-        <a href="/" style={{padding:"10px 16px", border:"1px solid #8886", borderRadius:10, textDecoration:"none"}}>View website ↗</a>
-      </div>
-      <div style={{display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(245px,1fr))", gap:16, marginTop:32}}>
-        {modules.map((item) => (
-          <a key={item.title} href={item.href} style={{display:"block", padding:22, border:"1px solid #8883", borderRadius:16, textDecoration:"none", color:"inherit", minHeight:130}}>
-            <h2 style={{fontSize:19, fontWeight:700, margin:"0 0 10px"}}>{item.title} ↗</h2>
-            <p style={{fontSize:14, lineHeight:1.6, opacity:.75, margin:0}}>{item.desc}</p>
-          </a>
-        ))}
-      </div>
-      <p style={{marginTop:28, fontSize:13, opacity:.7}}>Integration foundation only: existing scraper behavior and PHP CRM endpoints have not yet been migrated by this page.</p>
-    </main>
-  );
-}
-
+'use client';import {useState} from 'react';import {PageShell,Hero} from '../extra-pages';
+const initial=[{name:'Aarav Sharma',business:'Northside Dental',status:'New',source:'Website enquiry'},{name:'Meera Studio',business:'Meera Beauty Studio',status:'Contacted',source:'WhatsApp'},{name:'Urban Bites',business:'Urban Bites Cafe',status:'Qualified',source:'Google profile'}];
+export default function DashboardPage(){const [leads,setLeads]=useState(initial);const [filter,setFilter]=useState('All');const shown=filter==='All'?leads:leads.filter(x=>x.status===filter);return <PageShell><Hero eyebrow="Product preview" title="A clearer view of your business activity." description="An interactive sample dashboard showing how leads and follow-ups could be organised. The figures below are sample data, not live account metrics."/><section className="gr-section"><div className="gr-wrap"><div className="gr-grid">{[['Reviews to respond','12','Sample queue'],['New enquiries','08','Sample pipeline'],['Follow-ups due','05','Sample tasks']].map(x=><div className="gr-card" key={x[0]}><p className="gr-muted">{x[0]}</p><div className="gr-price">{x[1]}</div><span className="gr-pill">{x[2]}</span></div>)}</div><div className="gr-card" style={{marginTop:22}}><div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}><div><h2>Lead pipeline</h2><p className="gr-muted">Change a lead status to preview the workflow.</p></div><select aria-label="Filter leads" value={filter} onChange={e=>setFilter(e.target.value)} style={{padding:12,borderRadius:10,border:'1px solid #d8e0ec'}}>{['All','New','Contacted','Qualified','Won','Closed'].map(x=><option key={x}>{x}</option>)}</select></div><div style={{overflowX:'auto'}}><table style={{width:'100%',borderCollapse:'collapse',marginTop:18,textAlign:'left'}}><thead><tr>{['Lead','Business','Source','Status'].map(x=><th key={x} style={{padding:12,borderBottom:'1px solid #e2e8f0'}}>{x}</th>)}</tr></thead><tbody>{shown.map(l=><tr key={l.name}><td style={{padding:12,borderBottom:'1px solid #f1f5f9'}}>{l.name}</td><td style={{padding:12,borderBottom:'1px solid #f1f5f9'}}>{l.business}</td><td style={{padding:12,borderBottom:'1px solid #f1f5f9'}}>{l.source}</td><td style={{padding:12,borderBottom:'1px solid #f1f5f9'}}><select aria-label={`Status for ${l.name}`} value={l.status} onChange={e=>setLeads(old=>old.map(v=>v.name===l.name?{...v,status:e.target.value}:v))} style={{padding:8,borderRadius:8,border:'1px solid #d8e0ec'}}>{['New','Contacted','Qualified','Won','Closed'].map(x=><option key={x}>{x}</option>)}</select></td></tr>)}</tbody></table></div><p className="gr-note" style={{marginTop:16}}>Changes exist only in your current browser session. Connect Supabase and authentication to make this a real CRM.</p></div></div></section></PageShell>}

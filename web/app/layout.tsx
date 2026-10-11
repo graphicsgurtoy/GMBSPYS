@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
+import "./extra-pages.css";
+import "./growreview-crm.css";
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://gmbspys.vercel.app"),
-  title: { default: "GMBSPYS – Google Maps Business Lead Finder", template: "%s | GMBSPYS" },
-  description: "Find, organize and manage local business prospects with GMBSPYS. Explore Google Maps lead generation workflows, guides, and business data management tools.",
-  applicationName: "GMBSPYS",
-  keywords: ["Google Maps lead finder", "local business leads", "Google Maps business leads", "business lead management", "local prospecting tool"],
-  openGraph: { title: "GMBSPYS – Google Maps Business Lead Finder", description: "Find and organize local business prospects with a streamlined lead workflow.", type: "website", siteName: "GMBSPYS" },
-  robots: { index: true, follow: true },
+ title: { default: "GrowReview — Reviews to Revenue", template: "%s | GrowReview" },
+ description: "Manage Google reviews, local visibility, posts and customer leads from one simple workspace.",
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
  return <html lang="en"><body>{children}</body></html>;
