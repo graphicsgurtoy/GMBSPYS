@@ -1,0 +1,1 @@
+{"name":"gmbspys","version":"3.0.0","private":true,"scripts":{"setup":"npm --prefix web ci","dev":"npm --prefix web run dev","build":"npm --prefix web run build","start":"npm --prefix web run start","typecheck":"npm --prefix web run typecheck","test":"node --test tests/*.test.cjs"}}

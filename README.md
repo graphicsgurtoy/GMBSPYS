@@ -1,15 +1,24 @@
-# MonkeyMind GMB Scraper
+# GMBSPYS v3.0
+Business research and CRM for authorized data. Original GrowReview and legacy extension sources are retained, but the active v3 extension does not intercept Google Maps traffic.
 
-Google Maps Chrome Extension + Next.js/Vercel dashboard + Supabase database starter.
+## Windows setup
+Extract to a new directory (keep your current project as backup). Open extracted folder in VS Code:
+```powershell
+Copy-Item web\.env.example web\.env.local
+npm run setup
+npm run dev
+```
+Open http://localhost:3000. Verify public Supabase project credentials with your account. Do not copy a service-role key into web or extension. In Vercel, use Root Directory **web** and configure the public environment variables; no deployment is included.
 
-## Architecture
-Google Maps -> Chrome Extension -> Supabase -> Next.js/Vercel Dashboard
+## Extension
+1. Open chrome://extensions and enable Developer mode.
+2. Keep your old extension installed but disabled until you back up any authorized local records. Select **Load unpacked** and choose the new **extension** folder (containing manifest.json).
+3. Click GMBSPYS and Open data workspace.
+4. Import samples/authorized-test-data.csv (fictional test data), confirm authorization, and download CSV/XLSX. No cloud login needed for local exports.
+5. For CRM sync, sign into the same Supabase account as the web app and verify the cloud DB setup below.
 
-## Extension testing
-Open `chrome://extensions/`, enable Developer mode, choose **Load unpacked**, and select `extension/`.
+## Database (review before applying)
+Existing database migrations are preserved. Check the actual live database first. Use a backup/staging project and apply 0004_legacy_owner_security.sql only if not already applied; then review and apply supabase/review/authorized-crm.sql. This adds lead fields and user-scoped RPCs; it makes existing NULL-owner records inaccessible to ordinary users without deleting them. Do not blindly assign ownership. Live access was denied; cloud functionality has not been verified.
 
-## Next steps
-1. Remove/replace original authentication/subscription dependencies.
-2. Connect Supabase Auth and RLS.
-3. Add authenticated ingestion from the extension.
-4. Build the Next.js dashboard.
+## Documentation
+docs/RELEASE-REPORT.md: source findings, changes, test evidence and remaining issues. This is an integrated development release, not a fully deployed multi-tenant SaaS.
