@@ -1,4 +1,6 @@
-﻿var table;
+var table;
+let exportBusy = false;
+let dataReady = false;
 
 function flattenObject(obj, prefix = "", result = {}) {
     for (const key of Object.keys(obj || {})) {
@@ -79,7 +81,8 @@ async function showData() {
         }));
 
         table.setColumns(columns);
-        table.setData(rows);
+        await table.setData(rows);
+        dataReady = true;
 
         console.log("GMBSPYS: Loaded leads:", rows.length);
 
@@ -93,26 +96,49 @@ async function showData() {
 }
 
 async function downloadData(format) {
+    if (exportBusy) return;
+    if (!dataReady) { alert("Please wait for leads to load."); return; }
+    exportBusy = true;
+    const buttons = [document.getElementById("download-csv"), document.getElementById("download-xlsx")];
+    const status = document.getElementById("datastatus");
+    const update = message => { if (status) status.textContent = message; };
+    buttons.forEach(b => { if (b) b.disabled = true; });
     try {
+        update("Verifying session…");
         await getGMBSPYSUser();
-
         const rows = table.getData();
-
-        if (!rows.length) {
-            alert("No leads loaded. Return to Google Maps and click Export Results again.");
-            return;
+        if (!rows.length) throw new Error("No leads loaded.");
+        const headers = [...new Set(rows.flatMap(row => Object.keys(row)))];
+        const safe = value => typeof value === "string" && /^[\s]*[=+@-]/.test(value) ? "'" + value : value ?? "";
+        const csv = value => '"' + String(safe(value)).replace(/"/g, '""') + '"';
+        const parts = format === "csv" ? ["\uFEFF", headers.map(csv).join(",") + "\r\n"] : null;
+        const sheet = format === "xlsx" ? XLSX.utils.aoa_to_sheet([headers]) : null;
+        for (let i = 0; i < rows.length; i += 250) {
+            const batch = rows.slice(i, i + 250);
+            if (parts) parts.push(batch.map(row => headers.map(h => csv(row[h])).join(",")).join("\r\n") + "\r\n");
+            else XLSX.utils.sheet_add_aoa(sheet, batch.map(row => headers.map(h => row[h] ?? "")), {origin: -1});
+            update(`Preparing ${Math.min(i + batch.length, rows.length)} / ${rows.length} records…`);
+            await new Promise(resolve => setTimeout(resolve, 0));
         }
-
-        if (format === "xlsx") {
-            table.download("xlsx", "gmbspys-results.xlsx", {
-                sheetName: "GMBSPYS Leads"
-            });
-        } else {
-            table.download("csv", "gmbspys-results.csv");
+        let blob;
+        if (parts) blob = new Blob(parts, {type: "text/csv;charset=utf-8"});
+        else {
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, sheet, "GMBSPYS Leads");
+            blob = new Blob([XLSX.write(workbook, {bookType: "xlsx", type: "array"})], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
         }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url; link.download = `gmbspys-results.${format}`;
+        try { link.click(); } finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
+        update(`Download requested for ${rows.length} records. Check Chrome Downloads for completion.`);
     } catch (error) {
         console.error("Export error:", error);
+        update(error.message || "Export failed.");
         alert(error.message || "Export failed.");
+    } finally {
+        exportBusy = false;
+        buttons.forEach(b => { if (b) b.disabled = false; });
     }
 }
 

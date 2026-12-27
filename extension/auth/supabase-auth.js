@@ -1,4 +1,41 @@
 const GMBSPYS_AUTH = {
+  async refreshSession() {
+    const refresh = async () => {
+      const session = await this.getSession();
+      if (!session?.refresh_token) throw new Error("Session expired. Please login again.");
+      const response = await fetch(`${GMBSPYS_SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: "POST", headers: {"Content-Type": "application/json", apikey: GMBSPYS_SUPABASE_KEY},
+        body: JSON.stringify({refresh_token: session.refresh_token})
+      });
+      const data = await response.json();
+      if (!response.ok || !data.access_token || !data.refresh_token) throw new Error("Session refresh failed. Please login again or retry if offline.");
+      const current = await this.getSession();
+      if (current?.refresh_token !== session.refresh_token) throw new Error("Session changed. Please retry.");
+      return this.saveSession(data);
+    };
+    if (this._refreshPromise) return this._refreshPromise;
+    this._refreshPromise = (async () => {
+      const before = await this.getSession();
+      const run = async () => {
+        const current = await this.getSession();
+        if (current?.access_token && current.refresh_token !== before?.refresh_token) return current;
+        return refresh();
+      };
+      return globalThis.navigator?.locks ? navigator.locks.request("gmbspys-auth-refresh", run) : run();
+    })();
+    try { return await this._refreshPromise; } finally { this._refreshPromise = null; }
+  },
+
+  async signUp(email, password) {
+    const response = await fetch(`${GMBSPYS_SUPABASE_URL}/auth/v1/signup`, {
+      method: "POST", headers: {"Content-Type":"application/json", apikey:GMBSPYS_SUPABASE_KEY},
+      body: JSON.stringify({email:email.trim(), password})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.msg || data.message || "Signup failed");
+    if (data.access_token) await this.saveSession(data);
+    return data;
+  },
   async signIn(email, password) {
     const response = await fetch(
       `${GMBSPYS_SUPABASE_URL}/auth/v1/token?grant_type=password`,
@@ -27,7 +64,7 @@ const GMBSPYS_AUTH = {
       access_token: data.access_token,
       refresh_token: data.refresh_token,
       expires_in: data.expires_in,
-      expires_at: data.expires_at || (Date.now() + ((data.expires_in || 3600) * 1000)),
+      expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
       user: data.user || null
     };
     await chrome.storage.local.set({ gmbspys_session: session });
@@ -48,7 +85,8 @@ const GMBSPYS_AUTH = {
         "Authorization": `Bearer ${session.access_token}`
       }
     });
-    if (!response.ok) return null;
+    if (response.status === 401 || response.status === 403) return null;
+    if (!response.ok) throw new Error(`User verification failed (${response.status}). Please retry.`);
     return await response.json();
   },
 
