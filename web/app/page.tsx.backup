@@ -1,0 +1,280 @@
+import Link from "next/link";
+
+const features = [
+  {
+    number: "01",
+    title: "AI-assisted Google review management",
+    text: "Collect more genuine customer feedback with a clear review-request workflow, monitor incoming reviews, and draft thoughtful replies with AI assistance.",
+    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85",
+    alt: "Business team discussing customer experience",
+    tag: "Reputation",
+  },
+  {
+    number: "02",
+    title: "Google Business Profile posts",
+    text: "Plan offers, updates, events, and business news in one content workflow. Keep your profile useful and active with consistent posting.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85",
+    alt: "Digital marketing analytics on a laptop",
+    tag: "Posting",
+  },
+  {
+    number: "03",
+    title: "Capture and manage leads",
+    text: "Keep enquiries organised, track follow-ups, assign owners, and reduce the chance that a promising lead gets forgotten.",
+    image: "https://images.unsplash.com/photo-1552581234-26160f608093?auto=format&fit=crop&w=1100&q=85",
+    alt: "Team working together on business leads",
+    tag: "Lead CRM",
+  },
+  {
+    number: "04",
+    title: "Smart reply workflow",
+    text: "Use AI to draft on-brand responses to positive and negative reviews. Review, edit, and approve replies before they are published where required.",
+    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1100&q=85",
+    alt: "Marketing team reviewing a customer communication workflow",
+    tag: "AI replies",
+  },
+  {
+    number: "05",
+    title: "Staff and location performance",
+    text: "Organise feedback by team member or location, spot recurring themes, and use insights to improve service quality.",
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85",
+    alt: "Colleagues collaborating in a modern workplace",
+    tag: "Team insights",
+  },
+  {
+    number: "06",
+    title: "One clear business dashboard",
+    text: "Bring review activity, profile content, lead follow-ups, and performance insights together in a workspace built for everyday use.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=85",
+    alt: "Business analytics dashboard charts",
+    tag: "Analytics",
+  },
+];
+
+const plans = [
+  {
+    name: "Starter",
+    price: "₹1,999",
+    note: "For businesses starting with review management",
+    description: "Build a consistent foundation for your online reputation.",
+    features: ["Review management workspace", "AI-assisted reply drafts", "Review activity overview", "Basic monthly insights", "Email support"],
+    featured: false,
+  },
+  {
+    name: "Grow",
+    price: "₹4,999",
+    note: "For businesses ready to build momentum",
+    description: "Manage reviews, content, and enquiries in one workflow.",
+    features: ["Everything in Starter", "Google Business Profile post workflow", "Lead tracking and follow-ups", "Review reply workflow", "Team activity overview", "Priority support"],
+    featured: true,
+  },
+  {
+    name: "Maximizer",
+    price: "₹9,999",
+    note: "For growing teams and multi-location needs",
+    description: "More visibility into reputation, staff, and lead performance.",
+    features: ["Everything in Grow", "Advanced reporting dashboard", "Staff review management", "Multi-location workflow options", "Custom onboarding session", "Priority assistance"],
+    featured: false,
+  },
+];
+
+const blogPosts = [
+  {
+    category: "Google Reviews",
+    read: "6 min read",
+    title: "How Google reviews can support local business visibility",
+    text: "Understand review quality, recency, relevance, and the role customer experience plays in local discovery.",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    category: "Google Business Profile",
+    read: "5 min read",
+    title: "What should you post on your Google Business Profile?",
+    text: "A practical content plan for offers, updates, events, services, and useful business announcements.",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    category: "Customer Experience",
+    read: "7 min read",
+    title: "Turn customer feedback into better service",
+    text: "Spot recurring feedback themes, respond with care, and turn reviews into actionable improvements.",
+    image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=85",
+  },
+];
+
+function Arrow() {
+  return <span aria-hidden="true" className="gr-arrow">↗</span>;
+}
+
+export default function HomePage() {
+  return (
+    <main className="gr-site">
+      <div className="gr-topline">
+        <span className="gr-status-dot" /> Your reputation, leads, and profile activity — in one workspace
+      </div>
+
+      <header className="gr-header">
+        <Link href="/" className="gr-brand" aria-label="GrowReview home">
+          <span className="gr-brand-mark"><span>G</span></span>
+          <span>Grow<span className="gr-brand-light">Review</span></span>
+        </Link>
+        <nav className="gr-nav" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#blog">Resources</a>
+        </nav>
+        <div className="gr-header-actions">
+          <Link className="gr-login" href="/dashboard">Log in</Link>
+          <a className="gr-button gr-button-small" href="#pricing">Explore plans <Arrow /></a>
+        </div>
+      </header>
+
+      <section className="gr-hero">
+        <div className="gr-hero-copy">
+          <div className="gr-eyebrow"><span className="gr-spark">✦</span> GOOGLE REVIEW & BUSINESS GROWTH CRM</div>
+          <h1>Make every customer experience a reason to <span>grow.</span></h1>
+          <p className="gr-hero-lede">
+            Manage Google reviews, AI-assisted replies, Business Profile posts, leads, and team feedback from one simple workspace.
+          </p>
+          <div className="gr-hero-actions">
+            <a className="gr-button" href="#pricing">Find your plan <Arrow /></a>
+            <a className="gr-button gr-button-outline" href="#how-it-works"><span className="gr-play">▶</span> See how it works</a>
+          </div>
+          <div className="gr-trust-line">
+            <div className="gr-avatar-stack" aria-hidden="true"><span>R</span><span>A</span><span>M</span><span>+</span></div>
+            <div><strong>Built for local businesses</strong><small>Clinics · Salons · Restaurants · Retail · Services</small></div>
+          </div>
+          <p className="gr-small-note">Designed to help you work smarter — no promise of guaranteed Google rankings.</p>
+        </div>
+
+        <div className="gr-hero-visual">
+          <div className="gr-hero-image-wrap">
+            <img className="gr-hero-image" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&q=90" alt="Team collaborating on a business growth strategy" />
+            <div className="gr-image-shade" />
+            <div className="gr-image-caption"><span className="gr-caption-icon">✦</span><div><strong>One place to grow</strong><small>Reviews · Leads · Posts · Insights</small></div></div>
+          </div>
+          <div className="gr-float-card gr-rating-card">
+            <div className="gr-float-card-top"><span className="gr-google-g">G</span><span>Review snapshot</span><span className="gr-live">LIVE VIEW</span></div>
+            <div className="gr-rating-row"><strong>4.8</strong><span className="gr-stars">★★★★★</span></div>
+            <small>Illustrative dashboard preview</small>
+          </div>
+          <div className="gr-float-card gr-task-card">
+            <span className="gr-task-icon">✓</span><div><strong>Follow-up organised</strong><small>Keep the next action visible</small></div>
+          </div>
+          <div className="gr-deco gr-deco-blue" /><div className="gr-deco gr-deco-yellow" />
+        </div>
+      </section>
+
+      <section className="gr-logo-strip" aria-label="Supported business workflows">
+        <span>MADE FOR EVERYDAY BUSINESS GROWTH</span>
+        <div><b>Clinics</b><i /> <b>Salons</b><i /> <b>Restaurants</b><i /> <b>Retail</b><i /> <b>Local Services</b></div>
+      </section>
+
+      <section className="gr-section gr-how" id="how-it-works">
+        <div className="gr-section-heading">
+          <div className="gr-eyebrow">A SIMPLE SYSTEM. A STRONGER BUSINESS.</div>
+          <h2>From customer feedback to <span>business growth.</span></h2>
+          <p>Give your team a repeatable process to request genuine feedback, respond thoughtfully, stay active, and follow up with potential customers.</p>
+        </div>
+        <div className="gr-steps">
+          <article className="gr-step"><div className="gr-step-number">01</div><div className="gr-step-icon gr-blue">↗</div><h3>Invite real customers</h3><p>Make it easy for customers to leave honest feedback after a genuine experience.</p><span className="gr-step-link">Review collection</span></article>
+          <article className="gr-step"><div className="gr-step-number">02</div><div className="gr-step-icon gr-red">✦</div><h3>Respond with AI assistance</h3><p>Create helpful, on-brand reply drafts and keep your response workflow organised.</p><span className="gr-step-link">AI reply support</span></article>
+          <article className="gr-step"><div className="gr-step-number">03</div><div className="gr-step-icon gr-yellow">▤</div><h3>Stay active on Google</h3><p>Plan useful Business Profile updates, offers, and posts for your audience.</p><span className="gr-step-link">Posting workflow</span></article>
+          <article className="gr-step"><div className="gr-step-number">04</div><div className="gr-step-icon gr-green">↗</div><h3>Follow up and improve</h3><p>Track leads, spot feedback trends, and help your team deliver better experiences.</p><span className="gr-step-link">Lead & team insights</span></article>
+        </div>
+        <div className="gr-note-bar"><span>✦</span><p><strong>Why it matters:</strong> useful profile content, authentic customer reviews, and timely responses can support trust and local discovery. Google rankings depend on multiple factors, and no tool can guarantee a position.</p></div>
+      </section>
+
+      <section className="gr-section gr-feature-section" id="features">
+        <div className="gr-section-heading gr-heading-split">
+          <div><div className="gr-eyebrow">ONE PLATFORM. MORE CONTROL.</div><h2>Everything your local business needs to <span>stay connected.</span></h2></div>
+          <p>Less tab switching. More consistent customer communication. A clear view of what needs attention next.</p>
+        </div>
+        <div className="gr-feature-grid">
+          {features.map((feature) => (
+            <article className="gr-feature-card" key={feature.number}>
+              <div className="gr-feature-photo"><img src={feature.image} alt={feature.alt} loading="lazy" /><span className="gr-feature-tag">{feature.tag}</span></div>
+              <div className="gr-feature-content"><span className="gr-feature-number">{feature.number}</span><h3>{feature.title}</h3><p>{feature.text}</p><a href="#pricing" className="gr-text-link">Explore this feature <Arrow /></a></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="gr-workspace">
+        <div className="gr-workspace-copy">
+          <div className="gr-eyebrow">A CLEAR VIEW OF YOUR BUSINESS</div>
+          <h2>Less guesswork.<br /><span>More follow-through.</span></h2>
+          <p>Give your team a shared place to see review activity, lead status, planned posts, and customer feedback themes — without losing the human touch.</p>
+          <ul className="gr-check-list"><li><span>✓</span> Know which reviews need attention</li><li><span>✓</span> Keep lead follow-ups from slipping</li><li><span>✓</span> Plan content with a consistent workflow</li><li><span>✓</span> Learn from staff and location feedback</li></ul>
+          <a className="gr-button" href="#pricing">Choose your workspace <Arrow /></a>
+        </div>
+        <div className="gr-dashboard-art">
+          <div className="gr-dashboard-window">
+            <div className="gr-window-top"><div className="gr-window-dots"><i /><i /><i /></div><span>GrowReview / Overview</span><b>•••</b></div>
+            <div className="gr-dashboard-body">
+              <aside className="gr-dash-sidebar"><div className="gr-dash-logo">G</div><span className="active">▦</span><span>☆</span><span>▤</span><span>♧</span><span>⚙</span></aside>
+              <div className="gr-dash-main"><div className="gr-dash-title"><div><small>MONDAY, BUSINESS OVERVIEW</small><h3>Good morning 👋</h3></div><span className="gr-dash-pill">This month⌄</span></div>
+                <div className="gr-stat-grid"><div><small>Reviews to review</small><strong>12</strong><em>Needs attention</em></div><div><small>Open leads</small><strong>28</strong><em>Follow-up queue</em></div><div><small>Posts planned</small><strong>08</strong><em>Content calendar</em></div></div>
+                <div className="gr-chart-card"><div><strong>Activity overview</strong><small>Illustrative data</small></div><div className="gr-chart"><i style={{height:"35%"}}/><i style={{height:"52%"}}/><i style={{height:"43%"}}/><i style={{height:"70%"}}/><i style={{height:"60%"}}/><i style={{height:"82%"}}/><i style={{height:"68%"}}/><i style={{height:"94%"}}/><i style={{height:"75%"}}/><i style={{height:"86%"}}/><i style={{height:"72%"}}/><i style={{height:"100%"}}/></div><div className="gr-chart-labels"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div></div>
+                <div className="gr-dash-bottom"><div><strong>Recent activity</strong><p><i className="gr-mini-dot blue-dot"/> Review reply draft ready</p><p><i className="gr-mini-dot green-dot"/> New lead added</p></div><div><strong>Next up</strong><p>Prepare this week's post</p><p>Review open follow-ups</p></div></div>
+              </div>
+            </div>
+          </div>
+          <span className="gr-dashboard-caption">Illustrative interface — features depend on the selected plan and connected integrations.</span>
+        </div>
+      </section>
+
+      <section className="gr-section gr-pricing" id="pricing">
+        <div className="gr-section-heading">
+          <div className="gr-eyebrow">SIMPLE, TRANSPARENT PACKAGES</div>
+          <h2>Choose the plan that fits your <span>next stage.</span></h2>
+          <p>Start with the essentials, then add more workflows as your business grows.</p>
+        </div>
+        <div className="gr-pricing-grid">
+          {plans.map((plan) => (
+            <article className={`gr-plan ${plan.featured ? "gr-plan-featured" : ""}`} key={plan.name}>
+              {plan.featured && <div className="gr-popular">MOST POPULAR</div>}
+              <div className="gr-plan-name">{plan.name}<span className={`gr-plan-dot gr-dot-${plan.name.toLowerCase()}`} /></div>
+              <p className="gr-plan-note">{plan.note}</p>
+              <div className="gr-plan-price">{plan.price}<small>/ month</small></div>
+              <p className="gr-plan-description">{plan.description}</p>
+              <a className={`gr-button gr-plan-button ${plan.featured ? "" : "gr-button-outline"}`} href={`mailto:hello@growreview.in?subject=${encodeURIComponent(`${plan.name} plan enquiry`)}`}>Choose {plan.name} <Arrow /></a>
+              <div className="gr-includes">WHAT'S INCLUDED</div>
+              <ul>{plan.features.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        <p className="gr-pricing-footnote">Prices shown are the package prices provided for this design. Confirm billing period, taxes, usage limits, integrations, and exact feature availability before publishing or accepting payment.</p>
+      </section>
+
+      <section className="gr-cta-band">
+        <div className="gr-cta-orb gr-orb-one" /><div className="gr-cta-orb gr-orb-two" />
+        <div className="gr-cta-content"><div className="gr-eyebrow gr-eyebrow-light">READY TO BUILD TRUST?</div><h2>Make your next customer<br />your next growth story.</h2><p>Bring reviews, leads, posts, and customer feedback into a more organised routine.</p><a className="gr-button gr-button-white" href="#pricing">Explore packages <Arrow /></a></div>
+        <div className="gr-cta-illustration"><div className="gr-cta-circle">G<span>✦</span></div><div className="gr-cta-chip chip-one">✓ Review workflow</div><div className="gr-cta-chip chip-two">↗ Lead follow-up</div><div className="gr-cta-chip chip-three">✦ AI assistance</div></div>
+      </section>
+
+      <section className="gr-section gr-blog" id="blog">
+        <div className="gr-section-heading gr-heading-split"><div><div className="gr-eyebrow">THE GROWREVIEW JOURNAL</div><h2>Ideas to help your business <span>grow smarter.</span></h2></div><a href="/blog" className="gr-text-link">View all articles <Arrow /></a></div>
+        <div className="gr-blog-grid">
+          {blogPosts.map((post) => <article className="gr-blog-card" key={post.title}><a href="/blog" className="gr-blog-image"><img src={post.image} alt="" loading="lazy" /></a><div className="gr-blog-content"><div className="gr-blog-meta"><span>{post.category}</span><small>{post.read}</small></div><h3><a href="/blog">{post.title}</a></h3><p>{post.text}</p><a href="/blog" className="gr-text-link">Read article <Arrow /></a></div></article>)}
+        </div>
+        <p className="gr-blog-note">These are starter blog cards. Create the actual blog posts and `/blog` route before publishing the links.</p>
+      </section>
+
+      <section className="gr-faq">
+        <div><div className="gr-eyebrow">GOOD TO KNOW</div><h2>Questions, answered.</h2></div>
+        <div className="gr-faq-list">
+          <details><summary>Will GrowReview guarantee a higher Google ranking?</summary><p>No. Local rankings depend on several factors, including relevance, distance, and prominence. GrowReview is designed to help organise review and profile workflows; ranking outcomes cannot be guaranteed.</p></details>
+          <details><summary>Does AI write review replies automatically?</summary><p>AI can assist with draft replies. Your workflow should include appropriate review, editing, and approval, especially for sensitive complaints.</p></details>
+          <details><summary>Can I manage leads and Google posts in the same place?</summary><p>The website presents these as the intended product workflows. Confirm that the relevant integrations and features are implemented and included in your selected plan before promising them to customers.</p></details>
+        </div>
+      </section>
+
+      <footer className="gr-footer">
+        <div className="gr-footer-main"><div className="gr-footer-about"><Link href="/" className="gr-brand"><span className="gr-brand-mark"><span>G</span></span><span>Grow<span className="gr-brand-light">Review</span></span></Link><p>One workspace for review management, business profile activity, lead follow-up, and customer insight.</p></div><div><strong>Product</strong><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a></div><div><strong>Resources</strong><a href="#blog">Blog</a><a href="#faq">FAQs</a><a href="#features">Guides</a></div><div><strong>Get in touch</strong><a href="mailto:hello@growreview.in">hello@growreview.in</a><a href="#pricing">Plan enquiries</a></div></div>
+        <div className="gr-footer-bottom"><span>© {new Date().getFullYear()} GrowReview. All rights reserved.</span><span>Not affiliated with or endorsed by Google. Google and Google Business Profile are trademarks of Google LLC.</span></div>
+      </footer>
+    </main>
+  );
+}

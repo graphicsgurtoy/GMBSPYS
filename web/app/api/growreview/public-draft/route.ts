@@ -1,0 +1,6 @@
+import {input,response,serverClient,generate} from "../../../../lib/server-growreview";
+export async function POST(req:Request){try{const v=await input(req);if(typeof v.slug!=='string'||!/^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$/.test(v.slug)||typeof v.experience!=='string'||v.experience.trim().length<12||v.experience.length>1500||!['English','Hindi','Punjabi','Same language'].includes(v.language))return response('Provide your own experience (at least 12 characters) and a language.');
+ if(!process.env.OPENAI_API_KEY)return response('AI not configured. You can use the local draft instead.',503);
+ const db=serverClient();const quota=await db.rpc('gr_reserve_ai',{cid:null,page_slug:v.slug});if(quota.error)return response(quota.error.message,429);
+ const text=await generate('Copyedit or translate only the genuine customer experience supplied. Preserve the author’s sentiment, including criticism and neutral comments. Never add praise, facts, recommendations, star ratings, staff names, or claims not present. If the input lacks a real experience ask the author to describe one. Return only an editable draft, not a posted review.',JSON.stringify({language:v.language,experience:v.experience}));return Response.json({text});}catch(e){return response(e instanceof Error?e.message:'Draft could not be generated.')}
+}
