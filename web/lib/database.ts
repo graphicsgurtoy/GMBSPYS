@@ -1,7 +1,0 @@
-// Types for the three legacy CRM tables and the reviewed additive RPC script.
-type Base={id:string;user_id:string|null;created_at:string};
-type Business=Base&{business_name:string;category:string|null;phone:string|null;email:string|null;website:string|null;address:string|null;city:string|null;state:string|null;country:string|null;google_maps_url:string|null;rating:number|null;review_count:number|null;source:string|null;updated_at:string;latitude:number|null;longitude:number|null;instagram:string|null;facebook:string|null;linkedin:string|null;youtube:string|null};
-type Search=Base&{keyword:string|null;location:string|null;total_results:number|null};
-type Lead=Base&{business_id:string|null;lead_score:number|null;lead_status:string|null;notes:string|null;contact_person:string|null;priority:string|null;follow_up_date:string|null;updated_at:string|null};
-type Table<R,Rel extends {foreignKeyName:string;columns:string[];referencedRelation:string;referencedColumns:string[]}[]=[]>={Row:R;Insert:Partial<R>;Update:Partial<R>;Relationships:Rel};
-export type Database={public:{Tables:{businesses:Table<Business>;searches:Table<Search>;leads:Table<Lead,[{foreignKeyName:"leads_business_id_fkey";columns:["business_id"];referencedRelation:"businesses";referencedColumns:["id"]}]>};Views:{};Functions:{gmbspys_import_businesses:{Args:{records:Record<string,unknown>[]};Returns:number};gmbspys_add_leads:{Args:{ids:string[]};Returns:number}}}};

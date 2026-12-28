@@ -1,2 +1,0 @@
-import Link from "next/link";export const metadata={title:"Administration",robots:{index:false,follow:false}};
-export default function Admin(){return <div className="gmb"><main className="login"><section className="card"><h1>Administration unavailable</h1><p>Organization roles and administrative operations are not enabled in this release. No account or tenant data are exposed here.</p><Link className="primary" href="/dashboard">Return to workspace</Link></section></main></div>}
