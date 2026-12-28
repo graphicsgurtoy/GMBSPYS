@@ -1,1 +1,0 @@
-Archived original implementation. Not loaded by manifest v3.0.0. Do not re-enable undocumented Maps interception. Original data remains in existing Chrome storage keys; only separately authorized datasets should be imported into the new workspace.
