@@ -1,0 +1,3 @@
+business_name,category,phone,email,website,address,city,source
+"Example Company A (fictional)",Manufacturer,001230,test@example.invalid,https://example.invalid,"Example address A",Ludhiana,authorized_import
+"Example Company B (fictional)",Retailer,001231,contact@example.invalid,https://example.invalid,"Example address B",Patiala,authorized_import
